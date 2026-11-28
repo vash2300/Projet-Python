@@ -216,7 +216,8 @@ class Car:
         """
         joueur = self.progress                 # le joueur de cette voiture
         self.x, self.y = joueur.last_checkpoint
+        self.angle = joueur.last_angle
         self.speed = 0.0
-        self.velocity_angle = self.angle
+        self.velocity_angle = self.angle #l'angle de la voiture du joueur lors du dernier passage
         self.drifting = False
         self.boost_timer = 0
