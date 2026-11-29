@@ -55,7 +55,6 @@ MAX_SPEED = 5.0 #Vitesse maximal de la voiture en D
 MAX_REVERSE = -2.5 #Vitesse max en R
 
 AIR_FRICTION = 0.005 #Frottements due à l'air (NRML_FRICTION)
-DRIFT_FRICTION = 0.025 #Frottements due au drift
 
 K_NRML = 0.15 #Vitesse de réalignement normale (qd la voiture adhère)
 K_DRIFT = 0.025 #Vitesse de réalignement en drift

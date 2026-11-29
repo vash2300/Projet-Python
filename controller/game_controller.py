@@ -140,6 +140,7 @@ class GameController:
 
         p1_input = self.input_handler.get_inputs()
         car = self.model.car
+        car.reset_steering() # On réinitialise steering (la direction) à chaque frame
         self.apply_input(car, p1_input)
         self.model.update()
 

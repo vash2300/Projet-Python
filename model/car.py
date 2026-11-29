@@ -2,7 +2,7 @@ import pygame
 import math
 from constants import (CAR_ACCELERATION, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE, CAR_DECELERATION, CAR_TURN_SPEED, MAX_SPEED)
 #Imports des cstes pr le drift
-from constants import (SPEED_MIN, STEERING_MIN, MAX_SPEED, MAX_REVERSE, AIR_FRICTION, DRIFT_FRICTION, K_NRML, K_DRIFT, TERRAIN_STATS)
+from constants import (SPEED_MIN, STEERING_MIN, MAX_SPEED, MAX_REVERSE, AIR_FRICTION, K_NRML, K_DRIFT, TERRAIN_STATS)
 
 
 class Car:
@@ -68,14 +68,14 @@ class Car:
         """
         Augmente la vitesse de la voiture de "CAR_ACCELERATION"
         """
-        self.speed += CAR_ACCELERATION
+        self.speed = min(self.speed + CAR_ACCELERATION, MAX_SPEED)
 
     #implement deceleration and reverse methods
     def decelerate(self) -> None:
         """
         Diminue la vitesse de la voiture de "CAR_DECELERATION"
         """
-        self.speed -= CAR_DECELERATION
+        self.speed = max(self.speed - CAR_DECELERATION, MAX_REVERSE)
 
     # Implémentation des virages : Tourner à droite/gauche
     def turn(self, direction: int) -> None:
@@ -131,18 +131,59 @@ class Car:
         self.drift_intensity += (target_intensity - self.drift_intensity) * drift_speed # Evolution  de l'intensité
         self.drift_intensity = max(0.0,min(self.drift_intensity, 1.0)) # Pour avoir une intensité entre 0 et 1
 
-    def update_position(self) -> None:
+    def update_position(self, terrain: str = "road") -> None:
         """
         Met à jour la position de la voiture en fonction de sa vitesse et de son angle
 
         Conversion de l'angle en radians car "math.sin" et "math.cos" prennent des rad en arguments.
         Le déplacement de la voiture (frame "speed") est projeté sur 2 axes "x" et "y"
+
+        Parameters
+        ----------
+        terrain : str
+            Terrain sur lequel se trouve la voiture
         """
         #self.y += self.speed #code original par défaut
-        #modif de update_position pour pouvoir faire tourner la voiture
-        rad = math.radians(self.angle) #Pour le drift, on remplace self.angle par self.velocity_angle
+        """modif de update_position pour pouvoir faire tourner la voiture"""
+        #rad = math.radians(self.angle)
+        #self.x -= math.sin(rad)* self.speed
+        #self.y -= math.cos(rad)* self.speed
+        
+        """Modif de update_position pour l'implémentation du drift automatique"""
+        #1- On recup les prop physiques du terrain
+        traction, drift_threshold, terrain_friction = TERRAIN_STATS.get(terrain, TERRAIN_STATS["road"])
+
+        #2- Calcul du drift
+        self.calculate_drift(terrain)
+        
+        #3- Calcul du réalignement de la voiture avec la trajectoire K_EFFICACE
+        alignment= K_NRML * (1 - self.drift_intensity) + K_DRIFT * self.drift_intensity
+        alignment *= traction #Alignement en fonction de l'adhérence du terrain (on peut simplifier avec l157 si tt lmonde comprends les etapes)
+        
+        #4- angle/chemin le plus court
+        shortest_angle_diff = ((self.angle-self.velocity_angle+180)%360)-180
+        
+        #5- Réalignement de la voiture avec la trajectoire
+        self.velocity_angle += shortest_angle_diff * alignment
+
+        #6- Ajout des frotements de l'air en fonction du drift (friction)
+        friction = AIR_FRICTION
+        if self.drifting :
+            friction += terrain_friction * self.drift_intensity
+        if self.speed > 0 : 
+            self.speed =  max(0.0, self.speed - friction) #On evite d'avoir une vitesse <0 => la voiture recule
+        elif self.speed < 0 :
+            self.speed = min(0.0, self.speed + friction)
+
+        #7- Remise à zero de la vitesse
+        if abs(self.speed) < AIR_FRICTION :
+            self.speed = 0.0
+        
+        #8-Déplacement de la voiture selon la trajectoire réelle
+        rad = math.radians(self.velocity_angle) #Pour le drift, on remplace self.angle par self.velocity_angle
         self.x -= math.sin(rad)* self.speed
         self.y -= math.cos(rad)* self.speed
+
 
     def build_sprite(self, couleur) -> pygame.Surface:
         """
@@ -220,4 +261,6 @@ class Car:
         self.speed = 0.0
         self.velocity_angle = self.angle #l'angle de la voiture du joueur lors du dernier passage
         self.drifting = False
+        self.drift_intensity = 0.0
+        self.steering = 0.0
         self.boost_timer = 0
