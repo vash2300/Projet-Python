@@ -3,7 +3,7 @@ import math
 from constants import (CAR_ACCELERATION, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE, CAR_DECELERATION, CAR_TURN_SPEED, MAX_SPEED)
 #Imports des cstes pr le drift
 from constants import (SPEED_MIN, STEERING_MIN, MAX_SPEED, MAX_REVERSE, AIR_FRICTION, K_NRML, K_DRIFT, TERRAIN_STATS)
-from terrain import Terrain
+from model.terrain import Terrain
 
 
 class Car:
