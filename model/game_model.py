@@ -95,7 +95,9 @@ class GameModel:
         if self.state != GameState.RACING or self.race is None:
             return
         for car in self.cars:
-            car.update_position()
+            tile = self.circuit.get_tile_at_pixel(car.x, car.y) # On recup la case sous la voiture
+            terrain = tile.terrain if tile is not None else None # On recup le terrain de cette case
+            car.update_position(terrain) # On update la pos de la voiture en fonction du terrain
             car.update_boost()
         self.race.update()
         if self.race.winner: #un joueur à terminer tous les tours
@@ -104,4 +106,4 @@ class GameModel:
     def retour_menu(self) -> None:
         """Termine la course et revient au menu principal."""
         self.state = GameState.MENU
-        self.course = None
+        self.race = None

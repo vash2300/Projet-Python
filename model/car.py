@@ -3,6 +3,7 @@ import math
 from constants import (CAR_ACCELERATION, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE, CAR_DECELERATION, CAR_TURN_SPEED, MAX_SPEED)
 #Imports des cstes pr le drift
 from constants import (SPEED_MIN, STEERING_MIN, MAX_SPEED, MAX_REVERSE, AIR_FRICTION, K_NRML, K_DRIFT, TERRAIN_STATS)
+from terrain import Terrain
 
 
 class Car:
@@ -105,15 +106,20 @@ class Car:
         """
         self.steering = 0
 
-    def calculate_drift(self, terrain: str = "road") -> None:
+    def calculate_drift(self, terrain: Terrain | None = None) -> None:
         """
         Parameters
         ----------
-        terrain : str
+        terrain : Terrain
             Terrain sur lequel se trouve la voiture
         """
-        traction, drift_threshold, drift_friction = TERRAIN_STATS.get(terrain, TERRAIN_STATS["road"])  #On recup les prop physiques du terrain
-        
+        #traction, drift_threshold, drift_friction = TERRAIN_STATS.get(terrain, TERRAIN_STATS["road"])  #On recup les prop physiques du terrain pour tester.
+        #Recup des propriétes physiques directement du terrain (de terrain.py)
+        if terrain is None:
+            drift_threshold = TERRAIN_STATS["road"][1]
+        else:
+            drift_threshold = terrain.drift_threshold
+
         speed_factor = min(abs(self.speed) / MAX_SPEED, 1.0) # Calcul du facteur de vitesse (valeur entre 0 et 1)
         steering_factor = abs(self.steering) # intensité du drift si les conditions sont remplies
         potential_drift = speed_factor * steering_factor # Valeur du drift si conditions = true
@@ -131,7 +137,7 @@ class Car:
         self.drift_intensity += (target_intensity - self.drift_intensity) * drift_speed # Evolution  de l'intensité
         self.drift_intensity = max(0.0,min(self.drift_intensity, 1.0)) # Pour avoir une intensité entre 0 et 1
 
-    def update_position(self, terrain: str = "road") -> None:
+    def update_position(self, terrain: Terrain | None = None) -> None:
         """
         Met à jour la position de la voiture en fonction de sa vitesse et de son angle
 
@@ -140,7 +146,7 @@ class Car:
 
         Parameters
         ----------
-        terrain : str
+        terrain : Terrain
             Terrain sur lequel se trouve la voiture
         """
         #self.y += self.speed #code original par défaut
@@ -151,7 +157,12 @@ class Car:
         
         """Modif de update_position pour l'implémentation du drift automatique"""
         #1- On recup les prop physiques du terrain
-        traction, drift_threshold, terrain_friction = TERRAIN_STATS.get(terrain, TERRAIN_STATS["road"])
+        #traction, drift_threshold, drift_friction = TERRAIN_STATS.get(terrain, TERRAIN_STATS["road"])
+        if terrain is None:
+            traction, drift_threshold, drift_friction = TERRAIN_STATS["road"]
+        else:
+            traction = terrain.traction
+            drift_friction = terrain.drift_friction
 
         #2- Calcul du drift
         self.calculate_drift(terrain)
@@ -169,7 +180,7 @@ class Car:
         #6- Ajout des frotements de l'air en fonction du drift (friction)
         friction = AIR_FRICTION
         if self.drifting :
-            friction += terrain_friction * self.drift_intensity
+            friction += drift_friction * self.drift_intensity
         if self.speed > 0 : 
             self.speed =  max(0.0, self.speed - friction) #On evite d'avoir une vitesse <0 => la voiture recule
         elif self.speed < 0 :
