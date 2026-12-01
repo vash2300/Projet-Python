@@ -7,11 +7,11 @@ Jeu de course de voitures en 2D pour deux joueurs, inspiré de Mario Kart et de 
 
 | Nom | Prénom | Pseudo GitHub |
 |-----|--------|---------------|
-| [BEEHAREE] | [Vashisth] | [vash2300] |
-| [BEEKHY] | [Nasir] | [nasir-syscom] |
-| [QUENUM] | [Senakpon] | [sena27-qn] |
+| BEEHAREE | Vashisth | [vash2300 |
+| BEEKHY | Nasir | nasir-syscom |
+| QUENUM | Senakpon | sena27-qn |
 
-Groupe : [SYSCOM]
+Groupe : SYSCOM
 
 ## Description
 
