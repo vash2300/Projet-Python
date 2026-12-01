@@ -51,8 +51,8 @@ COLOR_PANEL_BORDER = (60, 60, 100)
 SPEED_MIN = 1.5 #Vitesse minimale pour activer le drift (c'est un seuil)
 STEERING_MIN = 0.5  #Seuil minimum de braquage pour activer le drift
 
-MAX_SPEED = 5.0 #Vitesse maximal de la voiture en D
-MAX_REVERSE = -2.5 #Vitesse max en R
+MAX_SPEED = 3.0 #Vitesse maximal de la voiture en D
+MAX_REVERSE = -1.5 #Vitesse max en R
 
 AIR_FRICTION = 0.005 #Frottements due à l'air (NRML_FRICTION)
 
