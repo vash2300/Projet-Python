@@ -138,10 +138,14 @@ class GameController:
         if self.model.state != GameState.RACING:
             return
 
-        p1_input = self.input_handler.get_inputs()
-        car = self.model.car
-        car.reset_steering() # On réinitialise steering (la direction) à chaque frame
-        self.apply_input(car, p1_input)
+        p1_input = self.input_handler.get_inputs(1)
+        p2_input = self.input_handler.get_inputs(2)
+        car_p1 = self.model.cars[0]
+        car_p2 = self.model.cars[1]
+        car_p1.reset_steering() # On réinitialise steering (la direction) à chaque frame
+        car_p2.reset_steering()
+        self.apply_input(car_p1, p1_input)
+        self.apply_input(car_p2, p2_input)
         self.model.update()
 
     def apply_input(self, car, player_input) -> None:
