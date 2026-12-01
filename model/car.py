@@ -65,6 +65,20 @@ class Car:
         self.boost_timer = 0        # frames de boost restantes
         self.boost_strength = 0.0   # vitesse ajoutée à chaque frame de boost
 
+    def set_joueur(self, joueur) -> None:
+        """Relie la voiture au joueur qui la conduit.
+
+        Les blocs du circuit passent par car.progress pour trouver le
+        joueur (valider un point de passage, compter un tour), et
+        respawn() l'utilise pour retrouver le dernier point de passage.
+
+        Parameters
+        ----------
+        joueur : Joueur
+            Le joueur qui conduit cette voiture.
+        """
+        self.progress = joueur
+
     def accelerate(self) -> None:
         """
         Augmente la vitesse de la voiture de "CAR_ACCELERATION"
@@ -266,9 +280,8 @@ class Car:
         Téléporte la voiture à son dernier point de passage, avec une vitesse nulle.
         Appelée quand la voiture tombe dans le vide ou sort de la carte.
         """
-        joueur = self.progress                 # le joueur de cette voiture
-        self.x, self.y = joueur.last_checkpoint
-        self.angle = joueur.last_angle
+        self.x, self.y = self.progress.last_checkpoint
+        self.angle = self.progress.last_angle 
         self.speed = 0.0
         self.velocity_angle = self.angle #l'angle de la voiture du joueur lors du dernier passage
         self.drifting = False

@@ -89,6 +89,9 @@ class GameModel:
         joueur2 = Joueur(2, car_bleue, (car_bleue.x, car_bleue.y))
         self.joueurs = [joueur1, joueur2]
 
+        car_rouge.set_joueur(joueur1)     # le joueur 1 conduit la voiture rouge
+        car_bleue.set_joueur(joueur2)     # le joueur 2 conduit la voiture bleue
+
     def update(self) -> None:
         """Avance le jeu d'une frame, déplace les voitures, puis applique
         les effets des cases (boost, vide, points de passage, arrivée)."""

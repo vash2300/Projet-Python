@@ -35,9 +35,6 @@ class Joueur:
         self.current_tile = None
         self.last_angle = car.angle # solution pour evitter angle bizarre lor de la reapparition
 
-        # Les blocs passent par la voiture pour trouver le joueur
-        car.progress = self
-
 
     def pass_checkpoint(self, index: int, position: tuple[float, float]) -> None:
         """Valide un point de passage (appelée par un bloc 'C').
@@ -49,7 +46,7 @@ class Joueur:
         if index == self.next_checkpoint:
             self.next_checkpoint += 1
             self.last_checkpoint = position
-            self.last_angle = self.car.angle #angle de la voiture sauvagarder lors du passage
+            self.last_angle = round(self.car.angle/90) * 90  # angle de la voiture sauvagarder lors du passage arrondi à 0, 90, 180 ou 270 pour eviter les angles bizarres lors de la reapparition
 
     def cross_finish(self, nb_checkpoint: int) -> None:
         """Passage sur la ligne d'arrivée (appelée par un bloc 'L').
