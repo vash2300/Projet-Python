@@ -110,3 +110,11 @@ class GameModel:
         """Termine la course et revient au menu principal."""
         self.state = GameState.MENU
         self.race = None
+
+    def pause_game(self) -> None:
+        """Met le jeu en pause."""
+        self.state = GameState.PAUSED
+
+    def resume_game(self) -> None:
+        """Reprend le jeu après une pause."""
+        self.state = GameState.RACING

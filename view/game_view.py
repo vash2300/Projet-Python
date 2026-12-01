@@ -53,6 +53,10 @@ class GameView:
         elif model.state == GameState.RACING: # si l'état du jeu est RACING, on dessine la course
             self._draw_racing(model) # dessine la course (circuit + voitures)
             self._draw_tours(model) # dessine les infos des joueurs (tour en cours, points de passage franchis)
+        elif model.state == GameState.PAUSED: # si l'état du jeu est PAUSED, on dessine l'écran de pause
+            self._draw_racing(model) # dessine la course (circuit + voitures)
+            self._draw_tours(model) # dessine les infos des joueurs (tour en cours, points de passage franchis)
+            self._draw_pause(model) # dessine l'écran de pause
         elif model.state == GameState.FINISHED: # si l'etat du jeu est FINISHED, on termine la course
             self._draw_racing(model) # dessine la course (circuit + voiture)
             self._draw_victoire(model) # dessine la fenetre de victoire superposé sur l'ecran racing
@@ -234,3 +238,38 @@ class GameView:
         tournee = pygame.transform.rotate(image, car.angle) #image meme rotation que la voiture
         rect = tournee.get_rect(center=(car.x, car.y))
         self.screen.blit(tournee, rect) #blit place l'image sur le screen, rect contient les coordonnées de l'image
+
+    def _draw_pause(self, model: GameModel) -> None:
+        """Dessine l'écran de pause par-dessus la course.
+ 
+        Un écran noir semi-transparent assombrit la course, puis le texte
+        "PAUSE" s'affiche au centre de l'écran.
+ 
+        Parameters
+        ----------
+        model : GameModel
+            Le modèle du jeu, qui est en pause.
+        """
+        # block semi_transparent superposé sur le racing
+        shade = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+        shade.fill((0, 0, 0, 160)) # la couleur du block semi_transparent (noir avec alpha 160)
+        self.screen.blit(shade, (0, 0)) # affichage du block semi_transparent sur le racing
+
+        cx = WINDOW_WIDTH // 2 #centre de l'écran en x
+        cy = WINDOW_HEIGHT // 2 #centre de l'écran en y
+
+        # Cadre au centre
+        cadre = pygame.Rect(0, 0, 460, 200)
+        cadre.center = (cx, cy)
+        pygame.draw.rect(self.screen, COLOR_PANEL, cadre, border_radius=12)
+        pygame.draw.rect(self.screen, COLOR_PANEL_BORDER, cadre, 3, border_radius=12)
+
+        # Titre et touches
+        titre = self.font.render("PAUSE", True, COLOR_ACCENT)
+        self.screen.blit(titre, titre.get_rect(center=(cx, cy - 50)))
+
+        reprendre = self.font.render("Entrée : reprendre la partie", True, COLOR_TEXT)
+        self.screen.blit(reprendre, reprendre.get_rect(center=(cx, cy + 5)))
+
+        quitter = self.font.render("Échap : retour au menu", True, COLOR_TEXT)
+        self.screen.blit(quitter, quitter.get_rect(center=(cx, cy + 45)))
