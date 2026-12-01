@@ -32,6 +32,7 @@ class GameState:
     CIRCUIT_SELECT = "circuit_select"
     RACING = "racing"
     FINISHED = "finished"
+    PAUSED = "paused"
 
 
 # ======================================================================
