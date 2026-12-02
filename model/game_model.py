@@ -125,7 +125,7 @@ class GameModel:
             car.update_position(terrain) # On update la pos de la voiture en fonction du terrain
             car.update_boost()
         self.race.update()
-        if self.race.winner: #un joueur à terminer tous les tours
+        if self.race.course_terminer(): #un joueur à terminer tous les tours
             self.state = GameState.FINISHED
 
     def retour_menu(self) -> None:
