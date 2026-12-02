@@ -212,6 +212,17 @@ class GameView:
             Le modèle du jeu, qui contient la course et ses joueurs.
         """
         course = model.race
+
+        # Bandeau semi-transparent sur toute la largeur, en haut de l'écran
+        hauteur_bandeau = 30
+        bandeau = pygame.Surface((WINDOW_WIDTH, hauteur_bandeau), pygame.SRCALPHA)
+        bandeau.fill((0, 0, 0, 110))        
+        self.screen.blit(bandeau, (0, 0))
+
+        # Rappel au centre du bandeau : comment mettre en pause
+        rappel = self.font.render("Esc : pause", True, COLOR_TEXT)
+        self.screen.blit(rappel, rappel.get_rect(center=(WINDOW_WIDTH // 2, hauteur_bandeau // 2)))
+
         for joueur in course.joueurs:
             numero_joueur = joueur.numero
 
