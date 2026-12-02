@@ -1,7 +1,7 @@
 """Vue du jeu : dessine les menus, la course, les infos des joueurs et l'écran de victoire."""
 import pygame
 from constants import (
-    CAR_WIDTH, CAR_HEIGHT,WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE,
+    CAR_WIDTH, CAR_HEIGHT, COLOR_J1, COLOR_J2, TOUCHES_JOUEURS,WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE,
     COLOR_BG, COLOR_TEXT, COLOR_ACCENT, COLOR_PANEL, COLOR_PANEL_BORDER,
     GameState
 )
@@ -47,19 +47,22 @@ class GameView:
         """
         self.screen.fill(COLOR_BG)
         if model.state == GameState.MENU: # si l'état du jeu est MENU, on dessine le menu principal
-            self._draw_menu(model) # dessine le menu principal
+            self._draw_menu(model) 
         elif model.state == GameState.CIRCUIT_SELECT: # si l'état du jeu est CIRCUIT_SELECT, on dessine l'écran de sélection du circuit
-            self._draw_select(model) # dessine l'écran de sélection du circuit
+            self._draw_select(model) 
+        elif model.state == GameState.READY: # si l'état du jeu est READY, on dessine la page d'aide avant la course
+            self._draw_racing(model)
+            self._draw_ready(model)
         elif model.state == GameState.RACING: # si l'état du jeu est RACING, on dessine la course
-            self._draw_racing(model) # dessine la course (circuit + voitures)
-            self._draw_tours(model) # dessine les infos des joueurs (tour en cours, points de passage franchis)
+            self._draw_racing(model) 
+            self._draw_tours(model) 
         elif model.state == GameState.PAUSED: # si l'état du jeu est PAUSED, on dessine l'écran de pause
-            self._draw_racing(model) # dessine la course (circuit + voitures)
-            self._draw_tours(model) # dessine les infos des joueurs (tour en cours, points de passage franchis)
-            self._draw_pause(model) # dessine l'écran de pause
+            self._draw_racing(model)
+            self._draw_tours(model)
+            self._draw_pause(model) 
         elif model.state == GameState.FINISHED: # si l'etat du jeu est FINISHED, on termine la course
-            self._draw_racing(model) # dessine la course (circuit + voiture)
-            self._draw_victoire(model) # dessine la fenetre de victoire superposé sur l'ecran racing
+            self._draw_racing(model) 
+            self._draw_victoire(model)
         pygame.display.flip()
 
     def _draw_menu(self, model: GameModel) -> None:
@@ -102,22 +105,75 @@ class GameView:
         """
         cx = WINDOW_WIDTH // 2 #centre de l'écran en x
 
-        title_surf = self.font.render("Choix du circuit", True, COLOR_ACCENT) # rendu du texte du titre de l'écran de sélection du circuit
-        self.screen.blit(title_surf, title_surf.get_rect(center=(cx, 160))) # affichage du titre centré en haut de l'écran
+        title_surf = self.font.render("Choix du circuit", True, COLOR_ACCENT) 
+        self.screen.blit(title_surf, title_surf.get_rect(center=(cx, 160))) 
 
         for i, nom in enumerate(model.noms_circuits): # pour chaque circuit, on dessine un rectangle avec le nom du circuit
             y = 300 + i * 80 # y est la position verticale du rectangle, on espace les rectangles de 80 pixels
-            rect = pygame.Rect(cx - 140, y - 25, 280, 50) # rectangle du bouton
+            rect = pygame.Rect(cx - 140, y - 25, 280, 50) 
             selectionne = (i == model.index_selection) # circuit sélectionné
-            couleur = COLOR_ACCENT if selectionne else COLOR_TEXT # couleur du texte selon si le circuit est sélectionné ou non
-            bordure = COLOR_ACCENT if selectionne else COLOR_PANEL_BORDER # couleur de la bordure selon si le circuit est sélectionné ou non
-            pygame.draw.rect(self.screen, COLOR_PANEL, rect, border_radius=8) # dessin du rectangle du bouton
-            pygame.draw.rect(self.screen, bordure, rect, 2, border_radius=8) # dessin de la bordure du rectangle du bouton
-            text_surf = self.font.render(nom, True, couleur) # rendu du texte du nom du circuit
-            self.screen.blit(text_surf, text_surf.get_rect(center=rect.center)) # affichage du texte du nom du circuit centré dans le rectangle du bouton
-
-        aide = self.font.render("Haut/Bas : choisir   Entrée : jouer   Échap : retour",True, COLOR_TEXT) #instructions pour l'utilisateur
+            couleur = COLOR_ACCENT if selectionne else COLOR_TEXT 
+            bordure = COLOR_ACCENT if selectionne else COLOR_PANEL_BORDER 
+            pygame.draw.rect(self.screen, COLOR_PANEL, rect, border_radius=8) 
+            pygame.draw.rect(self.screen, bordure, rect, 2, border_radius=8) 
+            text_surf = self.font.render(nom, True, couleur) 
+            self.screen.blit(text_surf, text_surf.get_rect(center=rect.center))
+        aide = self.font.render("Haut/Bas : choisir   Enter : jouer   Escape : retour",True, COLOR_TEXT) #instructions pour l'utilisateur
         self.screen.blit(aide, aide.get_rect(center=(cx, 700))) #affichage des instructions en bas de l'écran
+
+    def _draw_ready(self, model: GameModel) -> None:
+        """Dessine l'écran avant le départ, par-dessus la course figée.
+
+        Affiche le nom du circuit, le nombre de tours et un tableau des
+        touches de chaque joueur (lignes de TOUCHES_JOUEURS).
+
+        Parameters
+        ----------
+        model : GameModel
+            Le modèle du jeu, dont le circuit est déjà chargé.
+        """
+        # ecran semi-transparent sur la course
+        shade = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+        shade.fill((0, 0, 0, 160))
+        self.screen.blit(shade, (0, 0))
+
+        cx = WINDOW_WIDTH // 2
+        cy = WINDOW_HEIGHT // 2
+
+        # Cadre au centre
+        cadre = pygame.Rect(0, 0, 720, 400)
+        cadre.center = (cx, cy)
+        pygame.draw.rect(self.screen, COLOR_PANEL, cadre, border_radius=12)
+        pygame.draw.rect(self.screen, COLOR_PANEL_BORDER, cadre, 3, border_radius=12)
+
+        # Titre : nom du circuit et nombre de tours
+        circuit = model.circuit
+        titre = self.font.render(f"{circuit.name}  -  {circuit.nb_laps} tours", True, COLOR_ACCENT)
+        self.screen.blit(titre, titre.get_rect(center=(cx, cadre.top + 40)))
+
+        # Position x des 3 colonnes du tableau
+        col_action = cadre.left + 50
+        col_j1 = cadre.left + 330
+        col_j2 = cadre.left + 480
+
+        # En-têtes des colonnes, dans la couleur de chaque voiture
+        y = cadre.top + 100
+        entete_j1 = self.font.render("Joueur 1", True, COLOR_J1)
+        entete_j2 = self.font.render("Joueur 2", True, COLOR_J2)
+        self.screen.blit(entete_j1, (col_j1, y))
+        self.screen.blit(entete_j2, (col_j2, y))
+
+        # Une ligne par action
+        y += 50
+        for action, touche_j1, touche_j2 in TOUCHES_JOUEURS:
+            self.screen.blit(self.font.render(action, True, COLOR_TEXT), (col_action, y))
+            self.screen.blit(self.font.render(touche_j1, True, COLOR_TEXT), (col_j1, y))
+            self.screen.blit(self.font.render(touche_j2, True, COLOR_TEXT), (col_j2, y))
+            y += 40
+
+        # Touches pour continuer
+        bas = self.font.render("Enter : commencer      Escape : changer de circuit", True, COLOR_TEXT)
+        self.screen.blit(bas, bas.get_rect(center=(cx, cadre.bottom - 40)))
 
     def _draw_racing(self, model: GameModel) -> None:
         """Dessine le circuit (terrains et blocs) puis les deux voitures.
@@ -138,7 +194,7 @@ class GameView:
         # Dessiner les deux voitures
         for car in model.cars:
             if car.boost_timer > 0: # si le boost est actif, on dessine la flamme derrière la voiture
-                self._draw_flamme(car) #dessine la flamme derrière la voiture si le boost est actif
+                self._draw_flamme(car) 
             surf, rect = car.get_rotated_sprite() #récupère la surface et le rectangle de la voiture tourné selon son angle
             rect.center = (car.x, car.y) #centre le rectangle de la voiture sur la position de la voiture
             self.screen.blit(surf, rect) #affiche la voiture sur l'écran à la position de la voiture
@@ -156,19 +212,19 @@ class GameView:
             Le modèle du jeu, qui contient la course et ses joueurs.
         """
         course = model.race
-        for joueur in course.joueurs: # pour chaque joueur de la course
-            numero_joueur = joueur.numero # numéro du joueur (1 ou 2)
+        for joueur in course.joueurs:
+            numero_joueur = joueur.numero
 
             tour = joueur.laps + 1 # le tour en cours est le nombre de tours complets + 1
             texte = f"J{numero_joueur}   Tour {tour}/{course.nb_laps}" # texte à afficher pour le joueur, numero du joueur, tour en cours et nombre total de tours
             texte += f"     Passages {joueur.next_checkpoint}/{course.nb_checkpoints}" # le nombre de points de passage franchis sur le nombre total de points de passage
 
             if numero_joueur == 1: #pour le joueur 1
-                couleur = (255, 0, 0)
+                couleur = COLOR_J1
                 position = (16, 5)
             else:
-                couleur = (0, 0, 255)
-                position = (WINDOW_WIDTH - 300, 5)
+                couleur = COLOR_J2
+                position = (WINDOW_WIDTH - 310, 5)
 
             image = self.font.render(texte, True, couleur) # rendu du texte avec la couleur du joueur
             self.screen.blit(image, position) # affichage du texte à la position définie pour le joueur
@@ -210,7 +266,7 @@ class GameView:
         titre = self.font.render(f"Joueur {numero} gagne !", True, couleur) # rendu du texte du message de victoire avec la couleur du gagnant
         self.screen.blit(titre, titre.get_rect(center=(cx, cy - 30))) # affichage du message de victoire centré dans le cadre
 
-        aide = self.font.render("Entrée : retour au menu", True, COLOR_TEXT) # rendu du texte des instructions pour revenir au menu
+        aide = self.font.render("Enter : retour au menu", True, COLOR_TEXT) # rendu du texte des instructions pour revenir au menu
         self.screen.blit(aide, aide.get_rect(center=(cx, cy + 40))) # affichage des instructions pour revenir au menu centré dans le cadre
 
         
@@ -268,8 +324,8 @@ class GameView:
         titre = self.font.render("PAUSE", True, COLOR_ACCENT)
         self.screen.blit(titre, titre.get_rect(center=(cx, cy - 50)))
 
-        reprendre = self.font.render("Entrée : reprendre la partie", True, COLOR_TEXT)
+        reprendre = self.font.render("Enter : reprendre la partie", True, COLOR_TEXT)
         self.screen.blit(reprendre, reprendre.get_rect(center=(cx, cy + 5)))
 
-        quitter = self.font.render("Échap : retour au menu", True, COLOR_TEXT)
+        quitter = self.font.render("Escape : retour au menu", True, COLOR_TEXT)
         self.screen.blit(quitter, quitter.get_rect(center=(cx, cy + 45)))

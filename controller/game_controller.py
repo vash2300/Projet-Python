@@ -84,6 +84,8 @@ class GameController:
             self.handle_menu_key(key)
         elif state == GameState.CIRCUIT_SELECT:
             self.handle_select_key(key)
+        elif state == GameState.READY:
+            self.handle_ready_key(key)
         elif state == GameState.RACING:
             self.handle_racing_key(key)
         elif state == GameState.PAUSED:
@@ -122,7 +124,7 @@ class GameController:
             self.model.circuit_suivant()
         elif key == pygame.K_RETURN:
             self.model.load_circuit()
-            self.model.state = GameState.RACING
+            self.model.state = GameState.READY #page d'aide avant la course avec les commandes
         elif key == pygame.K_ESCAPE:
             self.model.state = GameState.MENU
 
@@ -141,6 +143,13 @@ class GameController:
     def handle_finished_key(self, key:int)->None:
         if key == pygame.K_ESCAPE or key == pygame.K_RETURN:
             self.model.retour_menu()
+
+    def handle_ready_key(self, key:int)->None:
+        """Pendant la page d'aide avant la course : Entrée pour commencer la course, Échap pour revenir au menu."""
+        if key == pygame.K_RETURN:
+            self.model.state = GameState.RACING
+        elif key == pygame.K_ESCAPE:
+            self.model.state = GameState.CIRCUIT_SELECT
 
 
     def update(self) -> None:
