@@ -30,6 +30,7 @@ CAR_HEIGHT = 50
 class GameState:
     MENU = "menu"
     CIRCUIT_SELECT = "circuit_select"
+    READY = "ready" # page aide avant la course avec les commandes
     RACING = "racing"
     FINISHED = "finished"
     PAUSED = "paused"
@@ -44,6 +45,8 @@ COLOR_TEXT = (240, 240, 240)
 COLOR_ACCENT = (255, 200, 0)
 COLOR_PANEL = (30, 30, 50)
 COLOR_PANEL_BORDER = (60, 60, 100)
+COLOR_J1 = (255, 0, 0)
+COLOR_J2 = (0, 0, 255)
 
 # ======================================================================
 # PARAMÈTRES GÉNÉRAUX DE LA PHYSIQUE DU DRIFT
@@ -124,3 +127,13 @@ BLOCK_COLORS = {
     "L": (240, 240, 240),     # Ligne d'arrivée
     "B": (0, 220, 130),       # Boost
 }
+
+# ======================================================================
+# Touches de contrôle par défaut pour les joueurs
+# ======================================================================
+TOUCHES_JOUEURS = [
+    ("Accélérer", "Z/W", "Flèche haut"),
+    ("Freiner / reculer", "S", "Flèche bas"),
+    ("Tourner à gauche", "Q/A", "Flèche gauche"),
+    ("Tourner à droite", "D", "Flèche droite"),
+]
