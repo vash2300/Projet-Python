@@ -2,16 +2,32 @@
 
 
 class Joueur:
-    """Un joueur de la course : sa voiture et où il en est.
+    """Le joueur, sa voiture et où il en est.
 
     Les blocs du circuit (model/block.py) ne connaissent que la voiture :
     ils appellent car.progress.pass_checkpoint(...) et
-    car.progress.cross_finish(...). Le joueur s'enregistre donc dans
-    l'attribut progress de sa voiture, pour que les blocs le trouvent.
+    car.progress.cross_finish(...). La voiture est reliée à son joueur
+    par car.set_joueur(), dans GameModel.spawn_car().
 
     Attributes
     ----------
-
+    numero : int
+        Le numéro du joueur (1 ou 2).
+    car : Car
+        La voiture du joueur.
+    laps : int
+        Le nombre de tours terminés.
+    next_checkpoint : int
+        Le numéro du prochain point de passage à franchir (0 = 'a',
+        1 = 'b'...). C'est aussi le nombre de points franchis pendant
+        le tour en cours.
+    last_checkpoint : tuple[float, float]
+        La position (en pixels) où la voiture réapparaît si elle tombe
+        dans le vide : la case de départ, puis le dernier point de passage.
+    last_angle : float
+        La direction (en degrés) de la voiture à la réapparition.
+    current_tile : Tile | None
+        La case où se trouvait la voiture à la frame précédente.
     """
 
     def __init__(self, numero: int, car, pos_depart: tuple[float, float]):
