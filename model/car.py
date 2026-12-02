@@ -61,7 +61,7 @@ class Car:
         self.drifting = False
 
         #details de la voiture durant la course
-        self.progress = None  #variable demander dans block.py par jsp qui
+        self.progress = None  #variable demander dans block.py, le progress de la voiture est le joueur qui la conduit
         self.boost_timer = 0        # frames de boost restantes
         self.boost_strength = 0.0   # vitesse ajoutée à chaque frame de boost
 
