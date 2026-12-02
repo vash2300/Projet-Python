@@ -6,8 +6,8 @@ class Joueur:
 
     Les blocs du circuit (model/block.py) ne connaissent que la voiture :
     ils appellent car.progress.pass_checkpoint(...) et
-    car.progress.cross_finish(...). La voiture est reliée à son joueur
-    par car.set_joueur(), dans GameModel.spawn_car().
+    car.progress.cross_finish(...). 
+    La voiture est reliée à son joueur par car.set_joueur(), dans GameModel.spawn_car().
 
     Attributes
     ----------
@@ -48,8 +48,8 @@ class Joueur:
         self.laps = 0
         self.next_checkpoint = 0
         self.last_checkpoint = pos_depart
-        self.current_tile = None
-        self.last_angle = car.angle # solution pour evitter angle bizarre lor de la reapparition
+        self.current_tile = None # utilisé par Course.check_tile
+        self.last_angle = car.angle # direction de départ, pour une réapparition avant le premier point
 
 
     def pass_checkpoint(self, index: int, position: tuple[float, float]) -> None:
