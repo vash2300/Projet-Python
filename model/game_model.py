@@ -26,11 +26,34 @@ from model.course import Course
 
 
 class GameModel:
-
+    """Contient tout l'état du jeu.
+ 
+    Le contrôleur modifie le modèle à travers ses méthodes, et la vue
+    le lit pour dessiner l'écran.
+ 
+    Attributes
+    ----------
+    state : str
+        L'état du jeu (une des valeurs de GameState : menu, course, pause...).
+    circuit : Circuit | None
+        Le circuit de la course en cours, None tant qu'aucun n'est chargé.
+    cars : list[Car]
+        Les voitures des joueurs 1 (rouge) et 2 (bleue).
+    fichiers_circuits : list[str]
+        Les chemins des fichiers du dossier circuits/.
+    noms_circuits : list[str]
+        Les noms des circuits affichés dans le menu, lus dans les fichiers
+        (même ordre que fichiers_circuits).
+    index_selection : int
+        L'indice du circuit sélectionné dans le menu.
+    joueurs : list[Joueur]
+        Les joueurs 1 et 2.
+    race : Course | None
+        La course en cours, None en dehors d'une course.
+    """
     def __init__(self):
         self.state: str = GameState.MENU
         self.circuit: Circuit | None = None # circuit actuellement chargé
-        self.car: Car | None = None
         self.cars: list[Car] = []
         self.noms_circuits = ["Prairie", "Glacier", "Canyon"] # Le nom des circuits qui va s'afficher sur le menu
         self.index_selection: int = 0 #indice du circuit sélectionné dans la liste des circuits 
@@ -57,11 +80,11 @@ class GameModel:
        """Charge le circuit choisi dans le menu depuis le dossier circuits/,
         puis place les voitures.
         """
-       fichiers = Circuit.list_files() # les fichiers .txt du dossier circuits
-       fichier = fichiers[self.index_selection] # celui choisi dans le menu
-       self.circuit= Circuit.from_file(fichier)# lit le fichier et crée les cases
-       self.spawn_car()
-       self.race = Course(self.circuit, self.joueurs)
+       fichiers = Circuit.list_files()                # les fichiers .txt du dossier circuits
+       fichier = fichiers[self.index_selection]      # celui choisi dans le menu
+       self.circuit= Circuit.from_file(fichier)         # lit le fichier et crée les cases
+       self.spawn_car()                                  # crée les deux voitures sur les cases de départ et les relie à leurs joueurs
+       self.race = Course(self.circuit, self.joueurs)   # crée la course avec le circuit et les joueurs
 
 
     def spawn_car(self) -> None:
@@ -82,7 +105,6 @@ class GameModel:
         car_bleue.angle = angle
 
         self.cars = [car_rouge, car_bleue]
-        self.car = car_rouge
 
         # Un joueur par voiture ; sa case de départ est son premier point de réapparition
         joueur1 = Joueur(1, car_rouge, (car_rouge.x, car_rouge.y))
