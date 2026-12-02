@@ -5,25 +5,6 @@ from model.road_tile import RoadTile
 from model.joueur import Joueur
 from model.course import Course
 
-"""Contient état du menu, circuit sélectionné, voitures et course en cours.
-    car_rouge est la voiture du joueur 1, car_bleue est la voiture du joueur 2
-    self.car est la voiture du joueur 1 (a remplacer par self.cars[0] pour le joueur 1 et self.cars[1] pour le joueur 2 
-    pour la commande des joueurs, mais pour l'instant on laisse self.car pour le joueur 1)
-    self.cars est la liste des voitures, contenant car_rouge et car_bleue
-
-    self.circuit est le circuit sélectionné
-    self.state est l'état du jeu (menu, course, etc.)
-    self.index_selection est l'index du circuit sélectionné dans la liste des circuits
-
-    self.noms_circuits est la liste des noms des circuits fictifs, à remplacer par une liste de circuits réels une fois on a circuit.txt
-
-    self.load_circuit() charge le circuit sélectionné et spawn les voitures
-    self.update() met à jour la position des voitures si l'état est RACING et le circuit est chargé
-    self.circuit_suivant() et self.circuit_precedent() permettent de changer le circuit sélectionné dans le menu
-    self.spawn_car() crée les deux voitures
-
-"""
-
 
 class GameModel:
     """Contient tout l'état du jeu.
@@ -80,11 +61,11 @@ class GameModel:
        """Charge le circuit choisi dans le menu depuis le dossier circuits/,
         puis place les voitures.
         """
-       fichiers = Circuit.list_files()                # les fichiers .txt du dossier circuits
-       fichier = fichiers[self.index_selection]      # celui choisi dans le menu
-       self.circuit= Circuit.from_file(fichier)         # lit le fichier et crée les cases
-       self.spawn_car()                                  # crée les deux voitures sur les cases de départ et les relie à leurs joueurs
-       self.race = Course(self.circuit, self.joueurs)   # crée la course avec le circuit et les joueurs
+       fichiers = Circuit.list_files() # les fichiers .txt du dossier circuits
+       fichier = fichiers[self.index_selection] # celui choisi dans le menu
+       self.circuit= Circuit.from_file(fichier) # lit le fichier et crée les cases
+       self.spawn_car() # crée les deux voitures sur les cases de départ et les relie à leurs joueurs
+       self.race = Course(self.circuit, self.joueurs) # crée la course avec le circuit et les joueurs
 
 
     def spawn_car(self) -> None:
