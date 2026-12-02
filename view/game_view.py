@@ -211,7 +211,6 @@ class GameView:
         model : GameModel
             Le modèle du jeu, qui contient la course et ses joueurs.
         """
-        course = model.race
 
         # Bandeau semi-transparent sur toute la largeur, en haut de l'écran
         hauteur_bandeau = 30
@@ -223,12 +222,12 @@ class GameView:
         rappel = self.font.render("Esc : pause", True, COLOR_TEXT)
         self.screen.blit(rappel, rappel.get_rect(center=(WINDOW_WIDTH // 2, hauteur_bandeau // 2)))
 
-        for joueur in course.joueurs:
+        for joueur in model.race.joueurs:
             numero_joueur = joueur.numero
 
             tour = joueur.laps + 1 # le tour en cours est le nombre de tours complets + 1
-            texte = f"J{numero_joueur}   Tour {tour}/{course.nb_laps}" # texte à afficher pour le joueur, numero du joueur, tour en cours et nombre total de tours
-            texte += f"     Passages {joueur.next_checkpoint}/{course.nb_checkpoints}" # le nombre de points de passage franchis sur le nombre total de points de passage
+            texte = f"J{numero_joueur}   Tour {tour}/{model.race.nb_laps}" # texte à afficher pour le joueur, numero du joueur, tour en cours et nombre total de tours
+            texte += f"     Passages {joueur.next_checkpoint}/{model.race.nb_checkpoints}" # le nombre de points de passage franchis sur le nombre total de points de passage
 
             if numero_joueur == 1: #pour le joueur 1
                 couleur = COLOR_J1
