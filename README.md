@@ -7,7 +7,7 @@ Jeu de course de voitures en 2D pour deux joueurs, inspiré de Mario Kart et de 
 
 | Nom | Prénom | Pseudo GitHub |
 |-----|--------|---------------|
-| BEEHAREE | Vashisth | [vash2300 |
+| BEEHAREE | Vashisth | vash2300 |
 | BEEKHY | Nasir | nasir-syscom |
 | QUENUM | Senakpon | sena27-qn |
 
@@ -74,10 +74,10 @@ python main.py
 
 | Action | Joueur 1 | Joueur 2 |
 |--------|----------|----------|
-| Accélérer | Z ou W | Flèche haut |
-| Freiner / reculer | S | Flèche bas |
-| Tourner à gauche | Q ou A | Flèche gauche |
-| Tourner à droite | D | Flèche droite |
+| Accélérer | Flèche haut | Z ou W |
+| Freiner / reculer | Flèche bas | S | 
+| Tourner à gauche | Flèche gauche | Q ou A |
+| Tourner à droite | Flèche droite |  D | 
 
 Menu : `Entrée` pour jouer, `Échap` pour quitter.
 
