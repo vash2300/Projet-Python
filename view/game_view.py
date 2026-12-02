@@ -153,8 +153,8 @@ class GameView:
 
         # Position x des 3 colonnes du tableau
         col_action = cadre.left + 50
-        col_j1 = cadre.left + 330
-        col_j2 = cadre.left + 480
+        col_j1 = cadre.left + 300
+        col_j2 = cadre.left + 500
 
         # En-têtes des colonnes, dans la couleur de chaque voiture
         y = cadre.top + 100

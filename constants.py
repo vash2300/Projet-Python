@@ -132,8 +132,8 @@ BLOCK_COLORS = {
 # Touches de contrôle par défaut pour les joueurs
 # ======================================================================
 TOUCHES_JOUEURS = [
-    ("Accélérer", "Z/W", "Flèche haut"),
-    ("Freiner / reculer", "S", "Flèche bas"),
-    ("Tourner à gauche", "Q/A", "Flèche gauche"),
-    ("Tourner à droite", "D", "Flèche droite"),
+    ("Accélérer", "Flèche haut", "Z/W"),
+    ("Freiner / reculer", "Flèche bas", "S"),
+    ("Tourner à gauche", "Flèche gauche", "Q/A"),
+    ("Tourner à droite", "Flèche droite", "D"),
 ]
