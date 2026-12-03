@@ -1,10 +1,10 @@
 """Blocs posés sur les cases du circuit.
 
 Un bloc a un effet quand une voiture passe dessus : point de passage,
-ligne d'arrivée, boost ou position de départ. La classe `Block` est
-abstraite et chaque sous-classe implémente `on_car_enter`.
+ligne d'arrivée, boost ou position de départ. La classe 'Block' est
+abstraite et chaque sous-classe implémente 'on_car_enter'.
 
-Contrat avec la partie "Voiture" (attributs/méthodes attendus sur `car`) :
+Contrat avec la partie "Voiture" (attributs/méthodes attendus sur 'car') :
     - car.x, car.y                      : position en pixels
     - car.progress.pass_checkpoint(index, pos)
     - car.progress.cross_finish(nb_checkpoints)
@@ -18,7 +18,7 @@ from constants import BOOST_STRENGTH, BOOST_DURATION
 class Block(ABC):
     """Classe abstraite d'un bloc posé sur une case.
 
-    Attributes
+    Attributs
     ----------
     label : str
         Symbole affiché sur le bloc (ex : 'C', 'L', 'B', '1', '2').
@@ -27,7 +27,7 @@ class Block(ABC):
     def __init__(self, label: str):
         """Initialise le bloc.
 
-        Parameters
+        Paramètres
         ----------
         label : str
             Symbole affiché à l'écran.
@@ -38,7 +38,7 @@ class Block(ABC):
     def on_car_enter(self, car, circuit) -> None:
         """Applique l'effet du bloc à une voiture qui passe dessus.
 
-        Parameters
+        Paramètres
         ----------
         car : Car
             La voiture présente sur le bloc.
@@ -52,19 +52,19 @@ class Block(ABC):
     def from_char(char: str) -> "Block | None":
         """Crée un bloc à partir de son caractère dans un fichier circuit.
 
-        Parameters
+        Paramètres
         ----------
         char : str
             '.' (aucun bloc), '1' ou '2' (départ), 'L' (arrivée),
             'B' (boost) ou une lettre minuscule 'a' à 'z' (point de passage
             numéro 0 à 25).
 
-        Returns
+        Retours
         -------
         Block | None
             Le bloc créé, ou None s'il n'y a pas de bloc ('.').
 
-        Raises
+        Exceptions
         ------
         ValueError
             Si le caractère ne correspond à aucun bloc.
@@ -87,7 +87,7 @@ class StartBlock(Block):
 
     def __init__(self, player_id: int):
         """
-        Parameters
+        Paramètres
         ----------
         player_id : int
             Numéro du joueur (1 ou 2).
@@ -105,7 +105,7 @@ class CheckpointBlock(Block):
 
     def __init__(self, index: int):
         """
-        Parameters
+        Paramètres
         ----------
         index : int
             Numéro du point de passage (0 = le premier à franchir).
@@ -139,7 +139,7 @@ class BoostBlock(Block):
     def __init__(self, strength: float = BOOST_STRENGTH,
                  duration: int = BOOST_DURATION):
         """
-        Parameters
+        Paramètres
         ----------
         strength : float
             Bonus d'accélération.
