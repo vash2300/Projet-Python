@@ -74,8 +74,7 @@ class GameModel:
         """
         circuit = self.circuit                   # le circuit chargé
         departs = circuit.starts                 # cases de départ : {1: (col, row), 2: (col, row)}
-        angle = circuit.start_angle - 90      # direction de départ des voitures (coupable à trouver : Angle pas match, soit car ou circuit fautif)
-        #faut trouver qui à mis son angle 0 à droite
+        angle = circuit.start_angle - 90      # direction de départ des voitures, 0 vers le haut de l'écran, 90 vers la droite, 180 vers le bas, 270 vers la gauche
 
         col, row = departs[1]                    # case du bloc 1
         car_rouge = Car(col, row, (255, 0, 0))   # voiture du joueur 1

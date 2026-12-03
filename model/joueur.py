@@ -39,7 +39,7 @@ class Joueur:
             Numéro du joueur (1 ou 2).
         car : Car
             Voiture du joueur.
-        start_position : tuple[float, float]
+        pos_depart : tuple[float, float]
             Centre de la case de départ, en pixels. Sert de point de
             réapparition tant qu'aucun point de passage n'a été franchi.
         """

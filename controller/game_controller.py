@@ -105,11 +105,6 @@ class GameController:
         key : int
             Code Pygame correspondant à la touche pressée.
         """
-        """"
-        if key == pygame.K_RETURN:
-            self.model.load_circuit()
-            self.model.state = GameState.RACING
-        """
         if key == pygame.K_RETURN:
             self.model.state = GameState.CIRCUIT_SELECT #selection du circuit sur le menu
         elif key == pygame.K_ESCAPE:
@@ -129,7 +124,7 @@ class GameController:
             self.model.state = GameState.MENU
 
     def handle_racing_key(self, key: int) -> None:
-        """Pendant la course : Échap pour revenir au menu."""
+        """Pendant la course : Échap pour pause."""
         if key == pygame.K_ESCAPE:
             self.model.pause_game()
 
@@ -141,6 +136,7 @@ class GameController:
             self.model.resume_game()
 
     def handle_finished_key(self, key:int)->None:
+        """Pendant l'écran de victoire : Échap ou Entrée pour revenir au menu."""
         if key == pygame.K_ESCAPE or key == pygame.K_RETURN:
             self.model.retour_menu()
 

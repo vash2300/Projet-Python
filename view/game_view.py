@@ -270,9 +270,9 @@ class GameView:
 
         # Message dans la couleur du gagnant
         if numero == 1:
-            couleur = (255, 0, 0) # couleur du joueur 1 (rouge)
+            couleur = COLOR_J1 # couleur du joueur 1
         else:
-            couleur = (0, 0, 255) # couleur du joueur 2 (bleu)
+            couleur = COLOR_J2 # couleur du joueur 2
         titre = self.font.render(f"Joueur {numero} gagne !", True, couleur) # rendu du texte du message de victoire avec la couleur du gagnant
         self.screen.blit(titre, titre.get_rect(center=(cx, cy - 30))) # affichage du message de victoire centré dans le cadre
 
@@ -293,7 +293,7 @@ class GameView:
             La voiture dont le boost est actif.
         """
         # Image transparente, la place de la voiture au milieu, la flamme en bas
-        image = pygame.Surface((CAR_WIDTH, CAR_HEIGHT + 50), pygame.SRCALPHA) #car height + 50 pr avoir un centre de flamme et voiture jpareil
+        image = pygame.Surface((CAR_WIDTH, CAR_HEIGHT + 50), pygame.SRCALPHA) #car height + 50 pr avoir un centre de flamme et voiture pareil
         bas = CAR_HEIGHT + 25    # ligne de l'arrière de la voiture dans l'image
 
         # Deux triangles orange (grand) puis jaune (petit) par-dessus
