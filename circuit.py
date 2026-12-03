@@ -28,7 +28,7 @@ from model.block import (
 class Circuit:
     """Grille 2D de cases avec ses règles de course.
 
-    Attributes
+    Attributs
     ----------
     grid : list[list[Tile]]
         Les cases, indexées par grid[row][col].
@@ -46,13 +46,13 @@ class Circuit:
     nb_checkpoints : int
         Nombre de points de passage (calculé à partir de la grille).
     starts : dict[int, tuple[int, int]]
-        Case de départ (col, row) de chaque joueur (calculé).
+        Case de départ (col, row) de chaque joueur .
     """
 
     def __init__(self, grid: list[list[Tile]], name: str = "Sans nom",
                  nb_laps: int = 3, start_angle: float = 0.0):
         """
-        Parameters
+        Paramètres
         ----------
         grid : list[list[Tile]]
             Les cases du circuit.
@@ -63,11 +63,11 @@ class Circuit:
         start_angle : float
             Direction de départ en degrés.
 
-        Raises
+        Exceptions
         ------
         ValueError
             Si les blocs de la grille sont incohérents (voir
-            `__analyse_blocks`).
+            '__analyse_blocks').
         """
         self.grid = grid
         self.rows = len(grid)
@@ -80,11 +80,11 @@ class Circuit:
         self.__analyse_blocks()
 
     def __analyse_blocks(self) -> None:
-        """Parcourt la grille pour remplir `starts` et `nb_checkpoints`.
+        """Parcourt la grille pour remplir 'starts' et 'nb_checkpoints'.
 
         Vérifie aussi que le circuit est jouable.
 
-        Raises
+        Exceptions
         ------
         ValueError
             Si un départ est dupliqué ou manquant, si les points de passage
@@ -123,17 +123,17 @@ class Circuit:
     def from_file(cls, path: str) -> "Circuit":
         """Construit un circuit à partir d'un fichier texte.
 
-        Parameters
+        Paramètres
         ----------
         path : str
             Chemin du fichier circuit.
 
-        Returns
+        Retours
         -------
         Circuit
             Le circuit chargé.
 
-        Raises
+        Exceptions
         ------
         ValueError
             Si le fichier est mal formé (message avec ligne et colonne).
@@ -192,12 +192,12 @@ class Circuit:
 
         Utile pour construire le menu de choix du circuit.
 
-        Parameters
+        Paramètres
         ----------
         directory : str
             Dossier à explorer.
 
-        Returns
+        Retours
         -------
         list[str]
             Chemins complets des fichiers circuits.
