@@ -10,17 +10,17 @@ class CircuitRenderer:
     """Dessine un circuit : terrains puis symboles des blocs.
 
     Le circuit ne change pas pendant la course. Il est donc dessiné une seule
-    fois sur une grande image (`background`), qui est ensuite simplement
+    fois sur une grande image ('background'), qui est ensuite simplement
     recopiée à l'écran à chaque frame.
 
-    Attributes
+    Attributs
     ----------
     font : pygame.font.Font
         Police des symboles de blocs.
     background : pygame.Surface | None
         Image du circuit complet.
     cached_circuit : Circuit | None
-        Circuit correspondant à `background`.
+        Circuit correspondant à 'background'.
     """
 
     def __init__(self):
@@ -34,7 +34,7 @@ class CircuitRenderer:
 
         L'image est reconstruite uniquement si le circuit a changé.
 
-        Parameters
+        Paramètres
         ----------
         screen : pygame.Surface
             Surface sur laquelle dessiner.
