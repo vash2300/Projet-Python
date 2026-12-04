@@ -72,11 +72,6 @@ class GameController:
     def handle_keydown(self, key: int) -> None:
         """
         Traite une touche du clavier selon l'état actuel du jeu
-
-        Parameters
-        ----------
-        key : int
-            Touche appuyée en code pygame
         """
         state = self.model.state
 
@@ -99,11 +94,6 @@ class GameController:
 
         La touche Entrée permet de charger le circuit et de démarrer
         la course. La touche Échap permet de quitter le jeu.
-
-        Parameters
-        ----------
-        key : int
-            Code Pygame correspondant à la touche pressée.
         """
         if key == pygame.K_RETURN:
             self.model.state = GameState.CIRCUIT_SELECT #selection du circuit sur le menu
@@ -172,11 +162,6 @@ class GameController:
     def apply_input(self, car, player_input) -> None:
         """
         Applique les commandes du joueur à la voiture correspondante.
-
-        parameters
-        ----------
-        car : Car
-            Class Car, la voiture controlable par les joueurs
 
         """
         if player_input['accelerate']:
