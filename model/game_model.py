@@ -1,7 +1,6 @@
-from constants import GameState, GRID_ROWS, GRID_COLS
+from constants import GameState
 from model.car import Car
 from model.circuit import Circuit
-from model.road_tile import RoadTile
 from model.joueur import Joueur
 from model.course import Course
 
@@ -20,8 +19,6 @@ class GameModel:
         Le circuit de la course en cours, None tant qu'aucun n'est chargé.
     cars : list[Car]
         Les voitures des joueurs 1 (rouge) et 2 (bleue).
-    fichiers_circuits : list[str]
-        Les chemins des fichiers du dossier circuits/.
     noms_circuits : list[str]
         Les noms des circuits affichés dans le menu, lus dans les fichiers
         (même ordre que fichiers_circuits).
@@ -68,7 +65,7 @@ class GameModel:
 
     def spawn_car(self) -> None:
         """Crée les deux voitures sur les blocs de départ 1 et 2 du circuit.
-        
+        Crée les deux joueurs et relie chaque joueur à sa voiture.
         """
         circuit = self.circuit                   # le circuit chargé
         departs = circuit.starts                 # cases de départ : {1: (col, row), 2: (col, row)}

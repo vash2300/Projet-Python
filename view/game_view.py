@@ -1,13 +1,12 @@
 """Vue du jeu : dessine les menus, la course, les infos des joueurs et l'écran de victoire."""
 import pygame
 from constants import (
-    CAR_WIDTH, CAR_HEIGHT, COLOR_J1, COLOR_J2, TOUCHES_JOUEURS, WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE,
+    CAR_WIDTH, CAR_HEIGHT, COLOR_J1, COLOR_J2, TOUCHES_JOUEURS, WINDOW_WIDTH, WINDOW_HEIGHT,
     COLOR_BG, COLOR_TEXT, COLOR_ACCENT, COLOR_PANEL, COLOR_PANEL_BORDER,
     GameState
 )
 from model.game_model import GameModel
 from view.circuit_renderer import CircuitRenderer
-from model.course import Course
 
 
 class GameView:

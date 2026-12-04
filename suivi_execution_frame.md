@@ -66,10 +66,25 @@ main.py
     │       │   └── GameModel.__init__()
     │       ├── GameView()
     │       │   └── GameView.__init__()
-    │       │       └── pygame.font.SysFont()
+    │       │       ├── pygame.font.SysFont()
+    │       │       └── CircuitRenderer()
     │       └── InputHandler()
     │           └── InputHandler.__init__()
     └── controller.run()
+
+### Lancement d'une course
+
+GameController.handle_events()
+└── handle_keydown()
+    └── handle_select_key()                  [Entrée sur le choix du circuit]
+        └── GameModel.load_circuit()
+            ├── Circuit.list_files()
+            ├── Circuit.from_file()          [crée les cases : terrain + bloc]
+            ├── spawn_car()
+            │   ├── Car()                    [bloc 1, puis bloc 2]
+            │   ├── Joueur()                 [un par voiture]
+            │   └── Car.set_joueur()         [relie chaque voiture à son joueur]
+            └── Course()
 
 ### Suivi d'une frame
 
@@ -79,32 +94,51 @@ GameController.run()
 │   └── pygame.event.get()
 │
 ├── 2. update()
-│   ├── InputHandler.get_inputs()
+│   ├── InputHandler.get_inputs(1) / get_inputs(2)
 │   │   └── pygame.key.get_pressed()
 │   │
-│   ├── apply_input()
+│   ├── Car.reset_steering()                         [les deux voitures]
+│   │
+│   ├── apply_input()                                [joueur 1, puis joueur 2]
 │   │   └── Car.accelerate()
 │   │
 │   └── GameModel.update()
-│       └── Car.update_position()
+│       ├── Circuit.get_tile_at_pixel()              [pour chaque voiture]
+│       ├── Car.update_position(terrain)
+│       │   └── Car.calculate_drift(terrain)
+│       ├── Car.update_boost()
+│       ├── Course.update()
+│       │   └── check_tile()                         [pour chaque joueur]
+│       │       ├── Circuit.get_tile_at_pixel()
+│       │       ├── hors carte → Car.respawn()
+│       │       └── nouvelle case → Tile.on_car_enter()
+│       │           ├── Terrain.on_car_enter()
+│       │           │   └── Void → Car.respawn()
+│       │           └── Block.on_car_enter()
+│       │               ├── CheckpointBlock → Joueur.pass_checkpoint()
+│       │               ├── FinishLineBlock → Joueur.cross_finish()
+│       │               └── BoostBlock      → Car.apply_boost()
+│       └── Course.course_terminer()                 [vrai → état FINISHED]
 │
 ├── 3. render()
 │   └── GameView.draw()
 │       ├── screen.fill()
 │       │
 │       ├── _draw_racing()
-│       │   ├── RoadTile.get_sprite() [pour chaque case]
-│       │   ├── screen.blit() [pour chaque case]
-│       │   ├── Car.get_rotated_sprite()
+│       │   ├── CircuitRenderer.draw()               [terrains + blocs]
+│       │   ├── _draw_flamme()                       [si boost actif]
+│       │   ├── Car.get_rotated_sprite()             [pour chaque voiture]
 │       │   │   ├── pygame.transform.rotate()
 │       │   │   └── get_rect()
-│       │   └── screen.blit() [pour la voiture]
+│       │   └── screen.blit()                        [pour chaque voiture]
+│       │
+│       ├── _draw_tours()                            [bandeau]
 │       │
 │       └── pygame.display.flip()
 │
 └── 4. clock.tick(FPS)
 
-Retour au début du ‘while self.running‘ du ‘controller.run()‘
+Retour au début du `while self.running` de `controller.run()`
 
 ## 4. Conclusion
 À chaque frame, le GameController orchestre le déroulement du jeu en trois grandes étapes. Il commence par récupérer les événements et les entrées du joueur, puis transmet les commandes au modèle (GameModel et Car) afin de mettre à jour la vitesse et la position de la voiture. Enfin, il demande à la vue (GameView) d'afficher le circuit et la voiture avec leurs nouvelles positions. La frame se termine par clock.tick(FPS), qui contrôle la fréquence d'exécution de la boucle. Ce processus se répète tant que le jeu est en cours d'exécution.
