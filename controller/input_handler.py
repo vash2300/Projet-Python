@@ -4,8 +4,8 @@ import pygame
 MAPPING_P1 = {
     pygame.K_UP:     "accelerate",
     pygame.K_DOWN:   "decelerate",
-    pygame.K_LEFT:   "turn_left", # Ajout de la touche fleche gauche
-    pygame.K_RIGHT:  "turn_right", # Ajout de la touche flèche droite
+    pygame.K_LEFT:   "turn_left",  # Ajout de la touche fleche gauche
+    pygame.K_RIGHT:  "turn_right",  # Ajout de la touche flèche droite
 }
 
 MAPPING_P2 = {
@@ -13,10 +13,11 @@ MAPPING_P2 = {
     pygame.K_s:     "decelerate",
     pygame.K_q:     "turn_left",
     pygame.K_d:     "turn_right",
-    #Clavier qwerty:
+    # Clavier qwerty:
     pygame.K_w:     "accelerate",
     pygame.K_a:     "turn_left",
 }
+
 
 class InputHandler:
     """
@@ -54,11 +55,11 @@ class InputHandler:
         p : dict
             Dictionnaire avec pour keys les actions et values True si l'action est valide et False si elle ne l'est pas.
         """
-        if player == 1 :
+        if player == 1:
             mapping = self.mapping_p1
-        elif player == 2 :
+        elif player == 2:
             mapping = self.mapping_p2
-        
+
         keys = pygame.key.get_pressed()
         p = {action: False for action in mapping.values()}
 

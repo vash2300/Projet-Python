@@ -72,11 +72,6 @@ class GameController:
     def handle_keydown(self, key: int) -> None:
         """
         Traite une touche du clavier selon l'état actuel du jeu
-
-        Parameters
-        ----------
-        key : int
-            Touche appuyée en code pygame
         """
         state = self.model.state
 
@@ -84,6 +79,8 @@ class GameController:
             self.handle_menu_key(key)
         elif state == GameState.CIRCUIT_SELECT:
             self.handle_select_key(key)
+        elif state == GameState.READY:
+            self.handle_ready_key(key)
         elif state == GameState.RACING:
             self.handle_racing_key(key)
         elif state == GameState.PAUSED:
@@ -97,19 +94,9 @@ class GameController:
 
         La touche Entrée permet de charger le circuit et de démarrer
         la course. La touche Échap permet de quitter le jeu.
-
-        Parameters
-        ----------
-        key : int
-            Code Pygame correspondant à la touche pressée.
-        """
-        """"
-        if key == pygame.K_RETURN:
-            self.model.load_circuit()
-            self.model.state = GameState.RACING
         """
         if key == pygame.K_RETURN:
-            self.model.state = GameState.CIRCUIT_SELECT #selection du circuit sur le menu
+            self.model.state = GameState.CIRCUIT_SELECT  # selection du circuit sur le menu
         elif key == pygame.K_ESCAPE:
             self.quit()
 
@@ -122,12 +109,12 @@ class GameController:
             self.model.circuit_suivant()
         elif key == pygame.K_RETURN:
             self.model.load_circuit()
-            self.model.state = GameState.RACING
+            self.model.state = GameState.READY  # page d'aide avant la course avec les commandes
         elif key == pygame.K_ESCAPE:
             self.model.state = GameState.MENU
 
     def handle_racing_key(self, key: int) -> None:
-        """Pendant la course : Échap pour revenir au menu."""
+        """Pendant la course : Échap pour pause."""
         if key == pygame.K_ESCAPE:
             self.model.pause_game()
 
@@ -138,10 +125,17 @@ class GameController:
         elif key == pygame.K_RETURN:
             self.model.resume_game()
 
-    def handle_finished_key(self, key:int)->None:
+    def handle_finished_key(self, key: int) -> None:
+        """Pendant l'écran de victoire : Échap ou Entrée pour revenir au menu."""
         if key == pygame.K_ESCAPE or key == pygame.K_RETURN:
             self.model.retour_menu()
 
+    def handle_ready_key(self, key: int) -> None:
+        """Pendant la page d'aide avant la course : Entrée pour commencer la course, Échap pour revenir au menu."""
+        if key == pygame.K_RETURN:
+            self.model.state = GameState.RACING
+        elif key == pygame.K_ESCAPE:
+            self.model.state = GameState.CIRCUIT_SELECT
 
     def update(self) -> None:
         """
@@ -158,7 +152,7 @@ class GameController:
         p2_input = self.input_handler.get_inputs(2)
         car_p1 = self.model.cars[0]
         car_p2 = self.model.cars[1]
-        car_p1.reset_steering() # On réinitialise steering (la direction) à chaque frame
+        car_p1.reset_steering()  # On réinitialise steering (la direction) à chaque frame
         car_p2.reset_steering()
         self.apply_input(car_p1, p1_input)
         self.apply_input(car_p2, p2_input)
@@ -168,19 +162,14 @@ class GameController:
         """
         Applique les commandes du joueur à la voiture correspondante.
 
-        parameters
-        ----------
-        car : Car
-            Class Car, la voiture controlable par les joueurs
-
         """
         if player_input['accelerate']:
             car.accelerate()
         if player_input['decelerate']:
             car.decelerate()
-        if player_input['turn_left']: # Ajout de la commande du joueur tourner à gauche
+        if player_input['turn_left']:  # Ajout de la commande du joueur tourner à gauche
             car.turn(1)
-        if player_input['turn_right']: # Ajout de la commande du joueur tourner à droite
+        if player_input['turn_right']:  # Ajout de la commande du joueur tourner à droite
             car.turn(-1)
 
     def render(self) -> None:

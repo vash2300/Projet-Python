@@ -69,6 +69,6 @@ class Course:
             joueur.current_tile = tile
             tile.on_car_enter(car, self.circuit)
 
-    def winner(self) -> bool:
+    def course_terminer(self) -> bool:
         """Indique si la course est terminée (un joueur a gagné)."""
         return self.winner is not None
