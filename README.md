@@ -144,10 +144,10 @@ Conformément à l'énoncé, voici comment nous avons utilisé des outils d'IA
 
 | Usage | Oui / Non | Détails |
 |-------|-----------|---------|
-| Traduire ou expliquer le sujet | Oui | Explication de la section sur la dynamique des voitures |
+| Traduire ou expliquer le sujet | Oui | Explication de la section sur la dynamique des voitures et des notions Python utilisées|
 | Aide à la conception | Oui | Réflexion sur la répartition des classes |
-| Écriture de code | Oui | Aide à l'écriture des codes de block, terrain et à la réalisation des circuits|
-| Débogage | Oui | correction des erreurs au niveau de l'affichage du circuit de course |
+| Écriture de code | Oui | Aide à l'écriture des codes de block, terrain et à la réalisation des circuits. Code adapté et modifié pour dessiner le boost. |
+| Débogage | Oui | correction des erreurs au niveau de l'affichage du circuit de course et pour le checkpoint et progrés de chaque joueur |
 | Commentaires et docstrings | Oui | Génération par l'IA puis relecture et reformulation par nous|
 
 
