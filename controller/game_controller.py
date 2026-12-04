@@ -17,7 +17,7 @@ class GameController:
     La class gère les événements clavier, transmet les commandes du joueur au modèle, 
     organise la mise à jour du jeu et demande à la vue d'actualiser l'affichage.
 
-    Atributes
+    Attributes
     ---------
     screen : pygame.Surface
         Initialize a window or screen for display. This function will create a display Surface (pygame documentation)
