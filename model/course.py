@@ -58,7 +58,7 @@ class Course:
         joueur : Joueur
             Joueur dont on vérifie la voiture.
         """
-        car = joueur.car
+        car = joueur.car # la voiture du joueur
         tile = self.circuit.get_tile_at_pixel(car.x, car.y)
 
         if tile is None:
