@@ -79,7 +79,12 @@ python main.py
 | Tourner à gauche | Flèche gauche | Q ou A |
 | Tourner à droite | Flèche droite |  D | 
 
-Menu : `Entrée` pour jouer, `Échap` pour quitter.
+- Menu : `Entrée` pour jouer, `Échap` pour quitter.
+- Choix du circuit : `Flèche haut` / `Flèche bas` pour changer de circuit, `Entrée` pour valider, `Échap` pour revenir au menu.
+- Avant le départ : `Entrée` pour commencer la course, `Échap` pour changer de circuit.
+- Pendant la course : `Échap` pour mettre en pause.
+- Pause : `Entrée` pour reprendre, `Échap` pour abandonner et revenir au menu.
+- Victoire : `Entrée` pour revenir au menu.
 
 ## Organisation du code
 
