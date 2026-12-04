@@ -1,6 +1,6 @@
 import pygame
 import math
-from constants import (CAR_ACCELERATION, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE, CAR_DECELERATION, CAR_TURN_SPEED, MAX_SPEED)
+from constants import (CAR_ACCELERATION, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE, CAR_DECELERATION, CAR_TURN_SPEED)
 # Imports des cstes pr le drift
 from constants import (SPEED_MIN, STEERING_MIN, MAX_SPEED, MAX_REVERSE, AIR_FRICTION, K_NRML, K_DRIFT, TERRAIN_STATS)
 from model.terrain import Terrain
@@ -84,20 +84,23 @@ class Car:
         """
         self.speed = min(self.speed + CAR_ACCELERATION, MAX_SPEED)
 
-    # implement deceleration and reverse methods
     def decelerate(self) -> None:
         """
         Diminue la vitesse de la voiture de "CAR_DECELERATION"
         """
         self.speed = max(self.speed - CAR_DECELERATION, MAX_REVERSE)
 
-    # Implémentation des virages : Tourner à droite/gauche
     def turn(self, direction: int) -> None:
         """
         Méthode permettant de faire tourner la voiture et mémorise le braquage du volant.
         l'angle de la voiture change en fonction de la direction (gauche : 1 et droite : -1) 
         à la même vitesse que accel et decel
         consigne : Tourner à gauche : augmente l’angle de braquage et Tourner à droite : diminue l’angle
+
+        parameters
+        ----------
+        direction : int
+            direction du braquage : Ne tourne pas = 0, Tourne à gauche = -1, Tourne à droite = 1 (input du joueur)
         """
         self.steering = direction  # Mémorisation de la direction (input joueur)
 
@@ -106,15 +109,9 @@ class Car:
         elif self.speed < -0.1:
             self.angle -= direction * CAR_TURN_SPEED
 
-        """ Code de base fonctionne tres bien avec Drive mais pas Reverse
-        if self.speed != 0 : # Pour éviter de tourner sur place
-        self.angle += direction #* CAR_TURN_SPEED # gauche => direction = +1 et droite => direction = -1
-        """
-
     def reset_steering(self) -> None:
         """
         Reset la direction demandée par le joueur.
-
         A chaque frame, la méthode est appelée avant de recup les nouveaux inputs joueur.
         """
         self.steering = 0
@@ -165,17 +162,11 @@ class Car:
         terrain : Terrain
             Terrain sur lequel se trouve la voiture
         """
-        # self.y += self.speed #code original par défaut
-        """modif de update_position pour pouvoir faire tourner la voiture"""
-        # rad = math.radians(self.angle)
-        # self.x -= math.sin(rad)* self.speed
-        # self.y -= math.cos(rad)* self.speed
-
-        """Modif de update_position pour l'implémentation du drift automatique"""
+        #Modif de update_position pour l'implémentation du drift automatique
         # 1- On recup les prop physiques du terrain
         # traction, drift_threshold, drift_friction = TERRAIN_STATS.get(terrain, TERRAIN_STATS["road"])
         if terrain is None:
-            traction, drift_threshold, drift_friction = TERRAIN_STATS["road"]
+            traction, _, drift_friction = TERRAIN_STATS["road"]
         else:
             traction = terrain.traction
             drift_friction = terrain.drift_friction
