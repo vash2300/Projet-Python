@@ -87,20 +87,29 @@ Le projet suit le patron de conception **MVC** :
 
 ```
 .
-├── main.py                  # Point d'entrée
-├── constants.py             # Constantes globales (fenêtre, tuiles, couleurs, états)
-├── requirements.txt         # Dépendances
+├── main.py                    # Point d'entrée : lance le contrôleur
+├── constants.py               # Constantes : fenêtre, couleurs, physique, terrains, états du jeu
+├── requirements.txt           # Dépendances
 ├── README.md
-├── model/                   # (M) Logique et données du jeu
-│   ├── game_model.py        # État global de la partie
-│   ├── car.py               # Voiture et sa dynamique
-│   ├── circuit.py           # Grille de cases du circuit
-│   └── road_tile.py         # Case du circuit
-├── view/                    # (V) Affichage avec pygame
-│   └── game_view.py
-└── controller/              # (C) Gestion des entrées et boucle de jeu
-    ├── game_controller.py
-    └── input_handler.py
+├── circuits/                  # Un fichier texte par circuit
+│   ├── 01_prairie.txt
+│   ├── 02_glacier.txt
+│   └── 03_canyon.txt
+├── model/                     # (M) Logique et données du jeu
+│   ├── game_model.py          # GameModel : état du jeu, circuit choisi, voitures, joueurs, course
+│   ├── car.py                 # Car : position, vitesse, virages, dérapage, boost, réapparition
+│   ├── circuit.py             # Circuit, grille de cases lue depuis un fichier circuit
+│   ├── tile.py                # Tile, une case du circuit (un terrain + un bloc éventuel)
+│   ├── terrain.py             # Terrain : Road, Grass, Dirt, Ice, Void
+│   ├── block.py               # Block, les blocs départ, passage, arrivée, boost
+│   ├── joueur.py              # Joueur : tours faits, prochain point de passage, point de réapparition
+│   └── course.py              # Course : applique les effets des cases, trouve le vainqueur
+├── view/                      # (V) Affichage avec pygame
+│   ├── game_view.py           # GameView : menus, course, bandeau, pause, victoire
+│   └── circuit_renderer.py    # CircuitRenderer : dessine les terrains et les blocs
+└── controller/                # (C) Entrées clavier et boucle de jeu
+    ├── game_controller.py     # GameController : boucle de jeu, touches des menus
+    └── input_handler.py       # InputHandler : touches de conduite de chaque joueur
 ```
 
 - **Modèle** : contient les classes qui décrivent le jeu (voiture, circuit, cases,
