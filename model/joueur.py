@@ -48,9 +48,8 @@ class Joueur:
         self.laps = 0
         self.next_checkpoint = 0
         self.last_checkpoint = pos_depart
-        self.current_tile = None # utilisé par Course.check_tile
-        self.last_angle = car.angle # direction de départ, pour une réapparition avant le premier point
-
+        self.current_tile = None  # utilisé par Course.check_tile
+        self.last_angle = car.angle  # direction de départ, pour une réapparition avant le premier point
 
     def pass_checkpoint(self, index: int, position: tuple[float, float]) -> None:
         """Valide un point de passage (appelée par un bloc 'C').

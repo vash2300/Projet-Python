@@ -27,10 +27,11 @@ CAR_HEIGHT = 50
 # ÉTATS DU JEU
 # ======================================================================
 
+
 class GameState:
     MENU = "menu"
     CIRCUIT_SELECT = "circuit_select"
-    READY = "ready" # page aide avant la course avec les commandes
+    READY = "ready"  # page aide avant la course avec les commandes
     RACING = "racing"
     FINISHED = "finished"
     PAUSED = "paused"
@@ -45,23 +46,23 @@ COLOR_TEXT = (240, 240, 240)
 COLOR_ACCENT = (255, 200, 0)
 COLOR_PANEL = (30, 30, 50)
 COLOR_PANEL_BORDER = (60, 60, 100)
-COLOR_J1 = (255, 0, 0) # Couleur du joueur 1
-COLOR_J2 = (0, 0, 255) # Couleur du joueur 2
+COLOR_J1 = (255, 0, 0)  # Couleur du joueur 1
+COLOR_J2 = (0, 0, 255)  # Couleur du joueur 2
 
 # ======================================================================
 # PARAMÈTRES GÉNÉRAUX DE LA PHYSIQUE DU DRIFT
 # ======================================================================
 
-SPEED_MIN = 1.5 #Vitesse minimale pour activer le drift (c'est un seuil)
-STEERING_MIN = 0.5  #Seuil minimum de braquage pour activer le drift
+SPEED_MIN = 1.5  # Vitesse minimale pour activer le drift (c'est un seuil)
+STEERING_MIN = 0.5  # Seuil minimum de braquage pour activer le drift
 
-MAX_SPEED = 3.0 #Vitesse maximal de la voiture en D
-MAX_REVERSE = -1.5 #Vitesse max en R
+MAX_SPEED = 3.0  # Vitesse maximal de la voiture en D
+MAX_REVERSE = -1.5  # Vitesse max en R
 
-AIR_FRICTION = 0.005 #Frottements due à l'air (NRML_FRICTION)
+AIR_FRICTION = 0.005  # Frottements due à l'air (NRML_FRICTION)
 
-K_NRML = 0.15 #Vitesse de réalignement normale (qd la voiture adhère)
-K_DRIFT = 0.025 #Vitesse de réalignement en drift
+K_NRML = 0.15  # Vitesse de réalignement normale (qd la voiture adhère)
+K_DRIFT = 0.025  # Vitesse de réalignement en drift
 
 
 # ======================================================================

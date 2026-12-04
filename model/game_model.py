@@ -34,25 +34,24 @@ class GameModel:
     """
     def __init__(self):
         self.state: str = GameState.MENU
-        self.circuit: Circuit | None = None # circuit actuellement chargé
+        self.circuit: Circuit | None = None  # circuit actuellement chargé
         self.cars: list[Car] = []
-        self.noms_circuits = ["Prairie", "Glacier", "Canyon"] # Le nom des circuits qui va s'afficher sur le menu
-        self.index_selection: int = 0 #indice du circuit sélectionné dans la liste des circuits 
-        
+        self.noms_circuits = ["Prairie", "Glacier", "Canyon"]  # Le nom des circuits qui va s'afficher sur le menu
+        self.index_selection: int = 0  # indice du circuit sélectionné dans la liste des circuits
+
         self.joueurs = []     # joueurs 1 et 2
         self.race = None      # course en cours
 
-
     def circuit_suivant(self) -> None:
         """Sélectionne le circuit suivant (revient au premier après le dernier)."""
-        if self.index_selection < len(self.noms_circuits) - 1: #eviter l'index out of range
+        if self.index_selection < len(self.noms_circuits) - 1:  # eviter l'index out of range
             self.index_selection += 1
         else:
             self.index_selection = 0
 
     def circuit_precedent(self) -> None:
         """Sélectionne le circuit précédent (va au dernier avant le premier)."""
-        if self.index_selection > 0: #eviter l'index out of range
+        if self.index_selection > 0:  # eviter l'index out of range
             self.index_selection -= 1
         else:
             self.index_selection = len(self.noms_circuits) - 1
@@ -61,12 +60,11 @@ class GameModel:
        """Charge le circuit choisi dans le menu depuis le dossier circuits/,
         puis place les voitures.
         """
-       fichiers = Circuit.list_files() # les fichiers .txt du dossier circuits
-       fichier = fichiers[self.index_selection] # celui choisi dans le menu
-       self.circuit= Circuit.from_file(fichier) # lit le fichier et crée les cases
-       self.spawn_car() # crée les deux voitures sur les cases de départ et les relie à leurs joueurs
-       self.race = Course(self.circuit, self.joueurs) # crée la course avec le circuit et les joueurs
-
+       fichiers = Circuit.list_files()  # les fichiers .txt du dossier circuits
+       fichier = fichiers[self.index_selection]  # celui choisi dans le menu
+       self.circuit = Circuit.from_file(fichier)  # lit le fichier et crée les cases
+       self.spawn_car()  # crée les deux voitures sur les cases de départ et les relie à leurs joueurs
+       self.race = Course(self.circuit, self.joueurs)  # crée la course avec le circuit et les joueurs
 
     def spawn_car(self) -> None:
         """Crée les deux voitures sur les blocs de départ 1 et 2 du circuit.
@@ -100,12 +98,12 @@ class GameModel:
         if self.state != GameState.RACING or self.race is None:
             return
         for car in self.cars:
-            tile = self.circuit.get_tile_at_pixel(car.x, car.y) # On recup la case sous la voiture
-            terrain = tile.terrain if tile is not None else None # On recup le terrain de cette case
-            car.update_position(terrain) # On update la pos de la voiture en fonction du terrain
+            tile = self.circuit.get_tile_at_pixel(car.x, car.y)  # On recup la case sous la voiture
+            terrain = tile.terrain if tile is not None else None  # On recup le terrain de cette case
+            car.update_position(terrain)  # On update la pos de la voiture en fonction du terrain
             car.update_boost()
         self.race.update()
-        if self.race.course_terminer(): #un joueur à terminer tous les tours
+        if self.race.course_terminer():  # un joueur à terminer tous les tours
             self.state = GameState.FINISHED
 
     def retour_menu(self) -> None:
