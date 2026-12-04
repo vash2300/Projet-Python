@@ -45,8 +45,8 @@ COLOR_TEXT = (240, 240, 240)
 COLOR_ACCENT = (255, 200, 0)
 COLOR_PANEL = (30, 30, 50)
 COLOR_PANEL_BORDER = (60, 60, 100)
-COLOR_J1 = (255, 0, 0)
-COLOR_J2 = (0, 0, 255)
+COLOR_J1 = (255, 0, 0) # Couleur du joueur 1
+COLOR_J2 = (0, 0, 255) # Couleur du joueur 2
 
 # ======================================================================
 # PARAMÈTRES GÉNÉRAUX DE LA PHYSIQUE DU DRIFT
