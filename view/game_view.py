@@ -28,7 +28,7 @@ class GameView:
     def __init__(self, screen: pygame.Surface):
         """Crée la police et le dessinateur de circuit.
  
-        Parameters
+        Parametères
         ----------
         screen : pygame.Surface
             La fenêtre du jeu.
@@ -39,11 +39,6 @@ class GameView:
 
     def draw(self, model: GameModel) -> None:
         """Dessine l'écran qui correspond à l'état du jeu.
- 
-        Parameters
-        ----------
-        model : GameModel
-            Le modèle à afficher.
         """
         self.screen.fill(COLOR_BG)
         if model.state == GameState.MENU: # si l'état du jeu est MENU, on dessine le menu principal
@@ -67,11 +62,6 @@ class GameView:
 
     def _draw_menu(self, model: GameModel) -> None:
         """Dessine le menu principal : le titre et les deux boutons (jouer, quitter).
- 
-        Parameters
-        ----------
-        model : GameModel
-            Le modèle du jeu.
         """
         cx = WINDOW_WIDTH // 2 #centre de l'écran en x
 
@@ -97,7 +87,7 @@ class GameView:
  
         Un carré par circuit ; le circuit sélectionné est mis en évidence.
  
-        Parameters
+        Parametères
         ----------
         model : GameModel
             Le modèle du jeu, qui contient les noms des circuits et
@@ -126,11 +116,6 @@ class GameView:
 
         Affiche le nom du circuit, le nombre de tours et un tableau des
         touches de chaque joueur (lignes de TOUCHES_JOUEURS).
-
-        Parameters
-        ----------
-        model : GameModel
-            Le modèle du jeu, dont le circuit est déjà chargé.
         """
         # ecran semi-transparent sur la course
         shade = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
@@ -177,14 +162,8 @@ class GameView:
 
     def _draw_racing(self, model: GameModel) -> None:
         """Dessine le circuit (terrains et blocs) puis les deux voitures.
+        Si le boost est actif, une flamme est dessinée derrière la voiture avec draw_flamme().
  
-        Une voiture dont le boost est actif est dessinée avec une flamme
-        à l'arrière.
- 
-        Parameters
-        ----------
-        model : GameModel
-            Le modèle du jeu, qui contient le circuit et les voitures.
         """
 
         if model.circuit is None: # si le circuit n'est pas chargé, on ne dessine rien
@@ -206,10 +185,6 @@ class GameView:
         franchis. Le joueur 1 est
         à gauche, le joueur 2 à droite.
  
-        Parameters
-        ----------
-        model : GameModel
-            Le modèle du jeu, qui contient la course et ses joueurs.
         """
 
         # Bandeau semi-transparent sur toute la largeur, en haut de l'écran
@@ -246,10 +221,6 @@ class GameView:
         gagnant s'affiche dans un cadre au centre de l'écran, dans la
         couleur de sa voiture.
  
-        Parameters
-        ----------
-        model : GameModel
-            Le modèle du jeu, dont la course a un vainqueur.
         """
         gagnant = model.race.winner          # le Joueur qui a gagné
         numero = gagnant.numero # le numéro du joueur qui a gagné (1 ou 2)
@@ -287,10 +258,6 @@ class GameView:
         l'image est tournée du même angle que la voiture, comme dans
         car.get_rotated_sprite().
  
-        Parameters
-        ----------
-        car : Car
-            La voiture dont le boost est actif.
         """
         # Image transparente, la place de la voiture au milieu, la flamme en bas
         image = pygame.Surface((CAR_WIDTH, CAR_HEIGHT + 50), pygame.SRCALPHA) #car height + 50 pr avoir un centre de flamme et voiture pareil
@@ -311,10 +278,6 @@ class GameView:
         Un écran noir semi-transparent assombrit la course, puis le texte
         "PAUSE" s'affiche au centre de l'écran.
  
-        Parameters
-        ----------
-        model : GameModel
-            Le modèle du jeu, qui est en pause.
         """
         # block semi_transparent superposé sur le racing
         shade = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
