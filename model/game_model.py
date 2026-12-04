@@ -20,8 +20,6 @@ class GameModel:
         Le circuit de la course en cours, None tant qu'aucun n'est chargé.
     cars : list[Car]
         Les voitures des joueurs 1 (rouge) et 2 (bleue).
-    fichiers_circuits : list[str]
-        Les chemins des fichiers du dossier circuits/.
     noms_circuits : list[str]
         Les noms des circuits affichés dans le menu, lus dans les fichiers
         (même ordre que fichiers_circuits).
