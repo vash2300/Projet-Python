@@ -126,15 +126,15 @@ Le projet suit le patron de conception **MVC** :
 ## Déclaration d'utilisation de l'IA
 
 Conformément à l'énoncé, voici comment nous avons utilisé des outils d'IA
-(outil utilisé : [Claude / ChatGPT ]).
+(outil utilisé : Claude et ChatGPT ).
 
 | Usage | Oui / Non | Détails |
 |-------|-----------|---------|
 | Traduire ou expliquer le sujet | Oui | Explication de la section sur la dynamique des voitures |
 | Aide à la conception | Oui | Réflexion sur la répartition des classes |
-| Écriture de code | Oui | |
-| Débogage | Oui | correction d'une erreur d'indices dans la grille |
-| Commentaires et docstrings | Oui | génération par l'IA puis relecture et reformulation par nous|
+| Écriture de code | Oui | Aide à l'écriture des codes de block, terrain et à la réalisation des circuits|
+| Débogage | Oui | correction des erreurs au niveau de l'affichage du circuit de course |
+| Commentaires et docstrings | Oui | Génération par l'IA puis relecture et reformulation par nous|
 
 
 
