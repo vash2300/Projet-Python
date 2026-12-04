@@ -23,7 +23,7 @@ class Car:
     speed : float
         Vitesse de la voiture (avance si elle est >0 et recule si <0) (vitesse longitudinale)
     angle : float
-        Orientation de la voiture en degrés. ###Direction vers laquelle la voiture est orientée
+        Orientation de la voiture en degrés
     sprite : pygame.Surface
         Forme de base / d'origine de la voiture
     velocity_angle : float
@@ -51,15 +51,14 @@ class Car:
         """
         self.x = start_col * TILE_SIZE + TILE_SIZE // 2
         self.y = start_row * TILE_SIZE + TILE_SIZE // 2
-        self.speed: float = 0.0 #indique à quelle vitesse la voiture avance ou recule, mais pas la direction dans laquelle elle se déplace sur l'écran.
-        self.angle: float = 0.0 #représente toujours la direction vers laquelle la voiture pointe, même si elle est en train de glisser latéralement.
+        self.speed: float = 0.0
+        self.angle: float = 0.0
         self.sprite = self.build_sprite(couleur)
         #Param pr le drift
         self.velocity_angle: float = 0.0 #Direction dans laquelle la voiture se déplace réellement
         self.steering : int = 0 #Direction du volant, gauche, droite ou neutre
         self.drift_intensity: float = 0.0  #Intensité du drift
-        self.drifting = False
-
+        self.drifting = False #Indique si on drift ou pas
         #details de la voiture durant la course
         self.progress = None  #variable demander dans block.py par jsp qui
         self.boost_timer = 0        # frames de boost restantes
@@ -122,6 +121,9 @@ class Car:
 
     def calculate_drift(self, terrain: Terrain | None = None) -> None:
         """
+        Détermine si la voiture respecte les conditions de drift.
+        Calcul de la vitesse de progression du drift et de son intensité.
+
         Parameters
         ----------
         terrain : Terrain
@@ -183,7 +185,7 @@ class Car:
         
         #3- Calcul du réalignement de la voiture avec la trajectoire K_EFFICACE
         alignment= K_NRML * (1 - self.drift_intensity) + K_DRIFT * self.drift_intensity
-        alignment *= traction #Alignement en fonction de l'adhérence du terrain (on peut simplifier avec l157 si tt lmonde comprends les etapes)
+        alignment *= traction #Alignement en fonction de l'adhérence du terrain (on peut simplifier avec la ligne au dessus mais je veux faire la distinction avec le mmt ou on clacul en fonction du terrain)
         
         #4- angle/chemin le plus court
         shortest_angle_diff = ((self.angle-self.velocity_angle+180)%360)-180
