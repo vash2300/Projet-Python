@@ -34,7 +34,7 @@ vitesse. La propension à déraper dépend du terrain.
 
 ### Prérequis
 
-- Python 3.10 ou plus récent (le code utilise la syntaxe `X | None`)
+- Python 3.10 ou plus récent 
 - Git
 
 ### Étapes
@@ -42,8 +42,8 @@ vitesse. La propension à déraper dépend du terrain.
 1. Cloner le dépôt :
 
    ```bash
-   git clone [https://github.com/vash2300/Projet-Python]
-   cd [Prohet-Python]
+   git clone https://github.com/vash2300/Projet-Python
+   cd Projet-Python
    ```
 
 2. Créer et activer un environnement virtuel :
@@ -64,7 +64,7 @@ vitesse. La propension à déraper dépend du terrain.
 
 ## Lancement
 
-Depuis la racine du projet (là où se trouve `main.py`) :
+Depuis la racine du projet (là où se trouve 'main.py') :
 
 ```bash
 python main.py
@@ -109,7 +109,7 @@ Le projet suit le patron de conception **MVC** :
 - **Contrôleur** : lit le clavier, met à jour le modèle puis demande à la vue de
   se redessiner à chaque image.
 
-[Compléter avec les nouvelles classes : terrains, blocs, circuits, menus, etc.]
+
 
 ## Avancement
 
@@ -130,15 +130,14 @@ Conformément à l'énoncé, voici comment nous avons utilisé des outils d'IA
 
 | Usage | Oui / Non | Détails |
 |-------|-----------|---------|
-| Traduire ou expliquer le sujet | [Oui] | [Explication de la section sur la dynamique des voitures] |
-| Aide à la conception | [Oui] | [réflexion sur la répartition des classes] |
-| Écriture de code | [Oui] | [première version de la classe X, relue et modifiée par Y] |
-| Débogage | [Oui/Non] | [correction d'une erreur d'indices dans la grille] |
-| Commentaires et docstrings | [Oui] | [génération par l'IA puis relecture et reformulation par nous] |
-| Diagramme de classes UML | [Non] | [non utilisé] |
+| Traduire ou expliquer le sujet | Oui | Explication de la section sur la dynamique des voitures |
+| Aide à la conception | Oui | Réflexion sur la répartition des classes |
+| Écriture de code | Oui | |
+| Débogage | Oui | correction d'une erreur d'indices dans la grille |
+| Commentaires et docstrings | Oui | génération par l'IA puis relecture et reformulation par nous|
 
-Nous avons relu et compris l'ensemble du code généré, et nous avons supprimé
-ou réécrit les commentaires qui s'adressaient à nous par l'IA.
+
+
 
 ## Licence
 
